@@ -615,6 +615,7 @@ dialog#libDlg{width:min(1040px,calc(100vw - 28px))}
       <div class="field"><label for="eDate">Dia</label><input type="date" id="eDate"></div>
       <div class="field"><label for="eSearch">Buscar</label><input type="text" id="eSearch" placeholder="Nome do hábito" autocomplete="off"></div>
     </div>
+    <div id="entryLocal" style="display:grid;padding:3px 6px 0 3px"></div>
     <ul class="lib" id="entryRows"></ul>
     <div class="actions">
       <button class="btn" id="entryNew" type="button">+ Novo hábito</button>
@@ -975,12 +976,11 @@ function setBasic(ds, id, v){
   save(); renderView();
 }
 function adjBasic(ds, id, delta){
-  if(id === 'shower'){ const on = !bval(ds, id); setBasic(ds, id, on ? 1 : 0); sfx(on ? 'check' : 'uncheck'); return; }
   setBasic(ds, id, Math.min(id === 'water' ? 20000 : 99, Math.max(0, bval(ds, id) + delta)));
   sfx(delta > 0 ? (id === 'water' ? 'water' : 'add') : 'sub');
 }
 function basicsLine(ds){
-  return BASICS.filter(b => bval(ds, b.id)).map(b => b.id === 'shower' ? b.icon : `${b.icon}${b.id === 'water' ? fmtL(bval(ds, b.id)) : bval(ds, b.id)}`).join(' ');
+  return BASICS.filter(b => bval(ds, b.id)).map(b => `${b.icon}${b.id === 'water' ? fmtL(bval(ds, b.id)) : bval(ds, b.id)}`).join(' ');
 }
 const ASTRO = [["2026-10-02","06:14","Quadratura Mercúrio-Marte"],["2026-10-02","17:42","Quadratura Mercúrio-Plutão"],["2026-10-02","19:17","Trígono Marte-Netuno"],["2026-10-03","04:16","Início de Vênus retrógrado em Escorpião"],["2026-10-03","07:38","Oposição Marte-Plutão"],["2026-10-04","09:28","Oposição Sol-Saturno"],["2026-10-06","21:10","Conjunção Mercúrio-Vênus"],["2026-10-10","12:49","Lua Nova em Libra"],["2026-10-10","18:30","Quadratura Vênus-Marte"],["2026-10-15","23:40","Fim de Plutão retrógrado em Aquário"],["2026-10-16","05:32","Trígono Marte-Saturno"],["2026-10-20","03:55","Quadratura Vênus-Plutão"],["2026-10-23","06:38","Sol entra em Escorpião"],["2026-10-24","00:43","Conjunção Sol-Vênus"],["2026-10-24","04:12","Mercúrio retrógrado em Escorpião"],["2026-10-25","06:10","Vênus retrógrado retorna para Libra"],["2026-10-26","01:11","Lua Cheia em Touro"],["2026-10-26","09:11","Quadratura Sol-Plutão"],["2026-10-30","14:19","Quadratura Mercúrio-Marte"],["2026-11-04","11:24","Conjunção Sol-Mercúrio"],["2026-11-09","04:01","Lua Nova em Escorpião"],["2026-11-13","12:54","Fim de Mercúrio retrógrado em Escorpião"],["2026-11-13","21:27","Fim de Vênus retrógrado em Libra"],["2026-11-16","03:23","Conjunção Marte-Júpiter"],["2026-11-18","06:38","Quadratura Sol-Júpiter"],["2026-11-19","14:48","Quadratura Sol-Marte"],["2026-11-22","04:24","Sol entra em Sagitário"],["2026-11-23","21:07","Trígono Sol-Netuno"],["2026-11-24","11:53","Lua Cheia em Gêmeos"],["2026-11-25","19:41","Oposição Sol-Urano"],["2026-11-25","20:37","Marte entra em Virgem"],["2026-11-29","08:20","Trígono Urano-Plutão"],["2026-11-30","03:05","Trígono Sol-Saturno"],["2026-12-04","04:02","Quadratura Mercúrio-Júpiter"],["2026-12-04","05:13","Vênus entra em Escorpião"],["2026-12-04","16:28","Quadratura Marte-Urano"],["2026-12-06","05:34","Mercúrio entra em Sagitário"],["2026-12-07","07:15","Trígono Mercúrio-Netuno"],["2026-12-08","07:28","Oposição Mercúrio-Urano"],["2026-12-08","21:51","Lua Nova em Sagitário"],["2026-12-09","10:40","Quadratura Mercúrio-Marte"],["2026-12-09","15:37","Quadratura Vênus-Plutão"],["2026-12-10","20:31","Fim de Saturno retrógrado em Áries"],["2026-12-11","10:25","Trígono Mercúrio-Saturno"],["2026-12-12","19:17","Fim de Netuno retrógrado em Áries"],["2026-12-12","21:56","Júpiter retrógrado em Leão"],["2026-12-18","18:20","Trígono Sol-Júpiter"],["2026-12-21","17:50","Sol entra em Capricórnio"],["2026-12-23","08:36","Quadratura Sol-Netuno"],["2026-12-23","15:02","Trígono Mercúrio-Júpiter"],["2026-12-23","22:27","Lua Cheia em Câncer"],["2026-12-25","15:23","Mercúrio entra em Capricórnio"],["2026-12-26","16:46","Quadratura Mercúrio-Netuno"],["2026-12-29","20:27","Quadratura Sol-Saturno"],["2026-12-30","20:54","Quadratura Mercúrio-Saturno"],["2026-12-31","09:02","Trígono Sol-Marte"],["2026-12-31","20:29","Trígono Mercúrio-Marte"]];
 const ASTRO_BY_DAY = {};
@@ -1094,7 +1094,6 @@ function viewDay(){
       const v = bval(ds, b.id), btn = (d, t, lab) => `<button type="button" data-b="${b.id}" data-d="${ds}" data-delta="${d}" aria-label="${lab}">${t}</button>`;
       let small, ctl;
       if(b.id === 'water'){ small = `${fmtL(v)} L`; ctl = btn(-200, '−', 'Tirar 200 ml') + btn(200, '+200', 'Somar 200 ml') + btn(500, '+500', 'Somar 500 ml'); }
-      else if(b.id === 'shower'){ small = v ? 'Tomei' : 'Ainda não'; ctl = `<button type="button" data-b="shower" data-d="${ds}" data-delta="1" aria-pressed="${v > 0}">${v ? 'Sim' : 'Não'}</button>`; }
       else { small = `${v}×`; ctl = btn(-1, '−', `Tirar um registro de ${b.label}`) + btn(1, '+', `Somar um registro de ${b.label}`); }
       return `<div class="btile" style="--c:${b.color}"><span class="bi">${b.icon}</span><div class="bm"><b>${b.label}</b><small>${small}</small></div><div class="bctl">${ctl}</div></div>`;
     };
@@ -1165,8 +1164,8 @@ function viewGrid(){
     return `<td class="${dcls(ds)}"${lps(ds)}>${evs.length ? `<button class="acell" type="button" data-bpop data-kind="astro" data-d="${ds}" title="${esc(tip)}" aria-label="Astro: ${esc(tip)}">${astroSym(evs[0].x)}${evs.length > 1 ? `<span class="n">${evs.length}</span>` : ''}</button>` : '<span class="none"></span>'}</td>`; }).join('')}</tr>`;
   if(L.basics) BASICS.forEach(b => {
     layerRows += `<tr class="lrow"><th class="hcell" scope="row"><div class="rowhead lh"><span class="ic" aria-hidden="true">${b.icon}</span><span class="nm">${b.label}</span></div></th>${dss.map(ds => {
-      const v = bval(ds, b.id), txt = b.id === 'water' ? fmtL(v) : b.id === 'shower' ? '✓' : v, nm = `${b.label} em ${ds}`;
-      const attrs = b.id === 'shower' ? `data-b="shower" data-d="${ds}" data-delta="1"` : `data-bpop data-kind="basic" data-b="${b.id}" data-d="${ds}"`;
+      const v = bval(ds, b.id), txt = b.id === 'water' ? fmtL(v) : v, nm = `${b.label} em ${ds}`;
+      const attrs = `data-bpop data-kind="basic" data-b="${b.id}" data-d="${ds}"`;
       return `<td class="${dcls(ds)}"${lps(ds)}><button class="bcell ${v ? 'on' : 'empty'}" style="--c:${b.color}" type="button" ${attrs} title="${nm}" aria-label="${nm}">${v ? txt : '+'}</button></td>`; }).join('')}</tr>`;
   });
   const minW = 180 + days.length * 40;
@@ -1719,13 +1718,25 @@ function renderEntryRows(){
   }).join('') : `<li class="hint">${state.habits.some(entryMode) ? 'Nenhum hábito com esse nome.' : 'Você ainda não tem hábitos guardados nem do tipo “Quando eu fizer”. Crie um e escolha uma dessas opções.'}</li>`;
   box.scrollTop = top;
 }
+function renderEntryLocal(){
+  const ds = $('#eDate').value || fmt(today()), p = placeAt(ds);
+  $('#entryLocal').innerHTML = `<div class="librow" style="--c:${p ? p.color : '#8DB7F7'}">
+      <div class="meta"><b>📍 Local</b><small>${p ? esc(placeLabel(p)) : 'Nenhum local neste dia'} · escolha o período de datas</small></div>
+      <button class="btn sm" type="button" id="entryLocalBtn">${p ? 'Alterar' : 'Registrar'}</button></div>`;
+}
 function openEntry(){
   $('#eDate').value = ui.view === 'day' ? fmt(anchor) : fmt(today());
   $('#eSearch').value = '';
-  renderEntryRows(); entryDlg.showModal();
+  renderEntryRows(); renderEntryLocal(); entryDlg.showModal();
 }
+$('#entryLocal').addEventListener('click', e => {
+  if(!e.target.closest('#entryLocalBtn')) return;
+  const ds = $('#eDate').value || fmt(today());
+  openLocal(ds);
+});
+$('#localDlg').addEventListener('close', () => { if(entryDlg.open) renderEntryLocal(); });
 $('#newEntry').onclick = () => openEntry();
-$('#eDate').addEventListener('change', renderEntryRows);
+$('#eDate').addEventListener('change', () => { renderEntryRows(); renderEntryLocal(); });
 $('#eSearch').addEventListener('input', renderEntryRows);
 $('#entryRows').addEventListener('click', e => {
   const ds = $('#eDate').value || fmt(today());
