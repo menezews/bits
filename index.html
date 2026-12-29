@@ -292,6 +292,8 @@ label.swatch{position:relative;display:block;cursor:pointer;overflow:hidden}
 .bcell.on{background-color:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:2px 2px 0 var(--ink)}
 .lcell.empty,.mcell.empty,.bcell.empty,.acell.empty{border:2px dashed rgba(37,27,45,.38);color:var(--muted);box-shadow:none;font:500 17px var(--f-body)}
 .acell{font-size:15px;line-height:1}
+.asym{display:block;flex:none;overflow:visible}
+.acell .asym{width:23px;height:23px}
 .acell .n{position:absolute;right:-6px;top:-7px;min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;border:2px solid var(--ink);font:700 10px var(--f-body);display:grid;place-items:center;padding:0 3px}
 .rowhead.lh{--c:var(--yellow);background-color:#fff;cursor:default}
 .rowhead.lh:hover{background-color:#fff}
@@ -326,8 +328,12 @@ label.swatch{position:relative;display:block;cursor:pointer;overflow:hidden}
 .astrobox .atitle{font:400 19px var(--f-display)}
 .aline{display:flex;gap:10px;align-items:baseline;font-size:15.5px}
 .aline .at{font:600 13px var(--f-body);color:var(--muted);min-width:46px}
-.aline .as{width:20px;text-align:center;flex:none}
-.ag{display:inline-block;min-width:16px;text-align:center;font-size:14px;line-height:1}
+.aline{align-items:center}
+.aline .as{width:28px;display:grid;place-items:center;flex:none}
+.aline .asym{width:27px;height:27px}
+.ag{display:inline-grid;place-items:center;line-height:1}
+.lg .asym{width:22px;height:22px}
+.mastro .asym{width:19px;height:19px}
 .mastro{font-size:12px;display:flex;gap:3px;flex-wrap:wrap;align-items:center;line-height:1.2}
 .mbasic{font:600 11px var(--f-body);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bpop{min-width:225px;gap:7px;padding:11px}
@@ -425,12 +431,42 @@ dialog#libDlg{width:min(1040px,calc(100vw - 28px))}
   .dlg{padding:24px 16px 18px}
   dialog{box-shadow:0 0 0 6px var(--pink),0 0 0 8.5px var(--ink),6px 8px 0 8.5px rgba(37,27,45,.3)}
 }
+/* eventos recorrentes: escolha do alcance, menu do evento e desfazer */
+.cell,.chip{-webkit-touch-callout:none}
+.cell.ovr{position:relative}
+.cell.ovr::after{content:'';position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
+.scopes{display:grid;gap:11px;padding:0 3px 3px 0}
+.scope{display:flex;align-items:center;gap:13px;padding:12px 15px;border:2.5px solid var(--ink);border-radius:18px;background-color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.scope input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;margin:0;border:2.5px solid var(--ink);border-radius:50%;background-color:var(--paper);cursor:pointer}
+.scope input:checked{background-color:var(--red);box-shadow:inset 0 0 0 4px var(--paper)}
+.scope b{display:block;font-weight:600;line-height:1.25}
+.scope small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.scope:has(input:checked){background-color:var(--butter)}
+.scope:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.scope:has(input:disabled){background-color:var(--cream);box-shadow:none;border-style:dashed;cursor:not-allowed}
+.scope:has(input:disabled) b{color:var(--muted)}
+.btn.primary.del{background-color:var(--red);color:#fff}
+.instpop .apt{padding:5px 11px 3px;font:600 13px/1.35 var(--f-body);color:var(--muted);max-width:240px}
+.instpop button svg{flex:none}
+.instpop .danger{color:#C0301A}
+.gridhint{padding:0 18px 14px;color:var(--muted);font-size:14px}
+.seriesnote{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border:2.5px dashed var(--ink);border-radius:16px;background-color:#fff;font-size:15px}
+.undo{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);width:max-content;padding:10px 12px 10px 18px;border:3px solid var(--ink);border-radius:20px;background-color:var(--paper);box-shadow:4px 4px 0 var(--ink);font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="stamp" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.78" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><symbol id="leaf" viewBox="0 0 100 100"><g fill="#3E9B4F" stroke="#2B7A3B" stroke-width="1.2" stroke-linejoin="round"><path d="M50.0 68.0 L53.5 62.4 L52.7 56.9 L56.0 51.3 L53.6 45.8 L56.4 40.2 L53.2 34.7 L54.7 29.1 L51.7 23.6 L51.0 18.0 L50.0 16.0 L49.0 18.0 L48.3 23.6 L45.3 29.1 L46.8 34.7 L43.6 40.2 L46.4 45.8 L44.0 51.3 L47.3 56.9 L46.5 62.4Z"/><path d="M50.0 68.0 L55.8 64.8 L57.9 59.6 L63.4 56.3 L64.1 50.2 L68.9 46.5 L69.1 40.1 L72.4 35.5 L72.9 29.3 L73.5 27.3 L72.1 28.8 L67.0 32.3 L64.7 37.5 L59.2 40.8 L58.4 46.9 L53.5 50.5 L53.3 56.9 L49.8 61.4Z"/><path d="M50.0 68.0 L50.2 61.4 L46.7 56.9 L46.5 50.5 L41.6 46.9 L40.8 40.8 L35.3 37.5 L33.0 32.3 L27.9 28.8 L26.5 27.3 L27.1 29.3 L27.6 35.5 L30.9 40.1 L31.1 46.5 L35.9 50.2 L36.6 56.3 L42.1 59.6 L44.2 64.8Z"/><path d="M50.0 68.0 L56.0 67.9 L60.0 64.6 L65.7 64.0 L68.9 59.4 L74.0 57.9 L77.0 53.0 L80.9 49.6 L82.2 47.9 L80.1 48.3 L75.4 50.3 L69.6 50.8 L66.0 54.8 L60.5 55.6 L57.5 60.5 L52.7 62.7Z"/><path d="M50.0 68.0 L47.3 62.7 L42.5 60.5 L39.5 55.6 L34.0 54.8 L30.4 50.8 L24.6 50.3 L19.9 48.3 L17.8 47.9 L19.1 49.6 L23.0 53.0 L26.0 57.9 L31.1 59.4 L34.3 64.0 L40.0 64.6 L44.0 67.9Z"/><path d="M50.0 68.0 L54.6 70.6 L58.9 69.5 L63.4 70.9 L67.7 68.3 L72.0 67.1 L73.9 66.3 L71.9 65.9 L67.5 65.3 L62.9 63.3 L58.6 65.2 L54.2 64.8Z"/><path d="M50.0 68.0 L45.8 64.8 L41.4 65.2 L37.1 63.3 L32.5 65.3 L28.1 65.9 L26.1 66.3 L28.0 67.1 L32.3 68.3 L36.6 70.9 L41.1 69.5 L45.4 70.6Z"/></g><g stroke="#A8E6B0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".75"><path d="M50 68 L50.0 17.0"/><path d="M50 68 L73.0 28.2"/><path d="M50 68 L27.0 28.2"/><path d="M50 68 L81.4 48.4"/><path d="M50 68 L18.6 48.4"/><path d="M50 68 L72.9 66.4"/><path d="M50 68 L27.1 66.4"/></g><path d="M50 68 L50 94" stroke="#2B7A3B" stroke-width="3.4" stroke-linecap="round" fill="none"/></symbol><symbol id="leafpx" viewBox="0 2 21 18" shape-rendering="crispEdges"><rect x="9" y="2" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="2" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="9" y="3" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="3" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="9" y="4" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="4" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="4" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="5" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="14" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="6" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="6" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="6" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="14" y="6" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="7" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="13" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="8" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="12" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="9" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="2" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="3" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="4" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="10" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="16" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="17" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="3" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="4" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="11" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="16" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="12" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="13" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="4" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="11" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="15" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="16" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="17" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="18" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="19" width="1.02" height="1.02" fill="#27D9FF"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="stamp" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.78" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><symbol id="as-nova" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12.3" cy="12.3" r="10"/></g><g fill="#4C3B97" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12.3" cy="12.3" r="10"/></g><path d="M6.9 12.2q1.6 1.7 3.2 0M14.5 12.2q1.6 1.7 3.2 0M11.2 15.4q1.1 1.2 2.2 0" fill="none" stroke="#FFF8E4" stroke-width="1.3" stroke-linecap="round"/><circle cx="6.8" cy="15" r="1.2" fill="#F391B4"/><circle cx="17.8" cy="15" r="1.2" fill="#F391B4"/><path d="M15.2 4.4l.75 1.75 1.75.75-1.75.75-.75 1.75-.75-1.75-1.75-.75 1.75-.75z" fill="#FBD36B"/><circle cx="8.6" cy="7.3" r=".9" fill="#FBD36B"/></symbol>
+<symbol id="as-cheia" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12.3" cy="12.3" r="10"/></g><g fill="#FBD36B" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12.3" cy="12.3" r="10"/></g><circle cx="8" cy="6.8" r="1.7" fill="#F7AA1E"/><circle cx="16.8" cy="7.2" r="1.1" fill="#F7AA1E"/><circle cx="13" cy="19.2" r="1.2" fill="#F7AA1E"/><circle cx="9.100000000000001" cy="12" r="1.4" fill="#251B2D"/><circle cx="15.5" cy="12" r="1.4" fill="#251B2D"/><path d="M10.9 13.5q1.4 1.7 2.8 0" fill="none" stroke="#251B2D" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.400000000000001" cy="13.9" r="1.1" fill="#F2788F"/><circle cx="17.2" cy="13.9" r="1.1" fill="#F2788F"/></symbol>
+<symbol id="as-retro" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12.3" cy="12.3" r="10"/></g><g fill="#BBA8F2" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12.3" cy="12.3" r="10"/></g><path d="M9 18.6V6.4h3.6a3.5 3.5 0 0 1 0 7H9M12.4 13.4l5 6M17.4 14.6l-4.6 4.6" fill="none" stroke="#251B2D" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18.6V6.4h3.6a3.5 3.5 0 0 1 0 7H9M12.4 13.4l5 6M17.4 14.6l-4.6 4.6" fill="none" stroke="#FFF8E4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="as-entra" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.9 7.6h8.2V4.4q0-1.7 1.4-.6l8.6 7.4q1.1 1.1 0 2.2l-8.6 7.4q-1.4 1.1-1.4-.6V17H3.9q-1.6 0-1.6-1.6V9.2q0-1.6 1.6-1.6z"/></g><g fill="#FF7C1F" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.9 7.6h8.2V4.4q0-1.7 1.4-.6l8.6 7.4q1.1 1.1 0 2.2l-8.6 7.4q-1.4 1.1-1.4-.6V17H3.9q-1.6 0-1.6-1.6V9.2q0-1.6 1.6-1.6z"/></g><circle cx="9.5" cy="11.6" r="1.4" fill="#251B2D"/><circle cx="14.899999999999999" cy="11.6" r="1.4" fill="#251B2D"/><path d="M10.799999999999999 13.1q1.4 1.7 2.8 0" fill="none" stroke="#251B2D" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.8" cy="13.5" r="1.1" fill="#FBD36B"/><circle cx="16.599999999999998" cy="13.5" r="1.1" fill="#FBD36B"/></symbol>
+<symbol id="as-quad" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2.8" y="2.8" width="19" height="19" rx="5.5"/></g><g fill="#FF8A70" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2.8" y="2.8" width="19" height="19" rx="5.5"/></g><path d="M7.6 9.1l2.3-1M17 9.1l-2.3-1" stroke="#251B2D" stroke-width="1.2" stroke-linecap="round"/><circle cx="9.3" cy="12.3" r="1.4" fill="#251B2D"/><circle cx="15.3" cy="12.3" r="1.4" fill="#251B2D"/><path d="M10.8 15.0q1.5 -1.6 3 0" fill="none" stroke="#251B2D" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.6000000000000005" cy="14.200000000000001" r="1.1" fill="#EE4B27"/><circle cx="17.0" cy="14.200000000000001" r="1.1" fill="#EE4B27"/></symbol>
+<symbol id="as-trig" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10.2 3.7q2.1-3 4.2 0l7.9 14.1q1.5 3.6-2.2 3.8H4.5q-3.7-.2-2.2-3.8z"/></g><g fill="#7FD6A4" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10.2 3.7q2.1-3 4.2 0l7.9 14.1q1.5 3.6-2.2 3.8H4.5q-3.7-.2-2.2-3.8z"/></g><circle cx="9.600000000000001" cy="14" r="1.4" fill="#251B2D"/><circle cx="15.0" cy="14" r="1.4" fill="#251B2D"/><path d="M10.9 15.5q1.4 1.7 2.8 0" fill="none" stroke="#251B2D" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.900000000000001" cy="15.9" r="1.1" fill="#F2788F"/><circle cx="16.7" cy="15.9" r="1.1" fill="#F2788F"/></symbol>
+<symbol id="as-opos" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 16.4L16.6 7.8" stroke-width="4.6"/><circle cx="7.2" cy="17.2" r="5.4"/><circle cx="17.6" cy="7.2" r="5.4"/></g><g fill="#8DB7F7" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 16.4L16.6 7.8" stroke-width="4.6"/><circle cx="7.2" cy="17.2" r="5.4"/><circle cx="17.6" cy="7.2" r="5.4"/></g><circle cx="17.6" cy="7.2" r="4.5" fill="#F7AA1E"/><circle cx="5.5" cy="16.9" r=".95" fill="#251B2D"/><circle cx="8.9" cy="16.9" r=".95" fill="#251B2D"/><path d="M6.2 18.599999999999998q1 1.1 2 0" fill="none" stroke="#251B2D" stroke-width=".95" stroke-linecap="round"/><circle cx="15.900000000000002" cy="6.9" r=".95" fill="#251B2D"/><circle cx="19.3" cy="6.9" r=".95" fill="#251B2D"/><path d="M16.6 8.6q1 1.1 2 0" fill="none" stroke="#251B2D" stroke-width=".95" stroke-linecap="round"/></symbol>
+<symbol id="as-conj" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9.7" cy="15" r="7.6"/></g><g fill="#F391B4" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="9.7" cy="15" r="7.6"/></g><path d="M15.2 9.6l3-3" stroke="#251B2D" stroke-width="2.6" stroke-linecap="round"/><path d="M19.6 .9l1.35 2.75 3 .45-2.2 2.1.55 3-2.7-1.45-2.7 1.45.55-3-2.2-2.1 3-.45z" fill="#FBD36B" stroke="#251B2D" stroke-width="1.5" stroke-linejoin="round"/><circle cx="7.199999999999999" cy="14.7" r="1.4" fill="#251B2D"/><circle cx="12.2" cy="14.7" r="1.4" fill="#251B2D"/><path d="M8.299999999999999 16.2q1.4 1.7 2.8 0" fill="none" stroke="#251B2D" stroke-width="1.3" stroke-linecap="round"/><circle cx="5.499999999999999" cy="16.599999999999998" r="1.1" fill="#EE4B27"/><circle cx="13.899999999999999" cy="16.599999999999998" r="1.1" fill="#EE4B27"/></symbol>
+<symbol id="as-outro" viewBox="0 0 26 26"><g transform="translate(1.3 1.3)" fill="#251B2D" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12.3 2.2q1.7 8.4 10 10.1-8.300 1.700-10 10.100-1.700-8.400-10-10.100 8.300-1.700 10-10.100z"/></g><g fill="#FBD36B" stroke="#251B2D" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12.3 2.2q1.7 8.4 10 10.1-8.300 1.700-10 10.100-1.700-8.400-10-10.100 8.300-1.700 10-10.100z"/></g><circle cx="10.4" cy="11.8" r="1.4" fill="#251B2D"/><circle cx="14.200000000000001" cy="11.8" r="1.4" fill="#251B2D"/><path d="M10.9 13.3q1.4 1.7 2.8 0" fill="none" stroke="#251B2D" stroke-width="1.3" stroke-linecap="round"/></symbol>
+<symbol id="leaf" viewBox="0 0 100 100"><g fill="#3E9B4F" stroke="#2B7A3B" stroke-width="1.2" stroke-linejoin="round"><path d="M50.0 68.0 L53.5 62.4 L52.7 56.9 L56.0 51.3 L53.6 45.8 L56.4 40.2 L53.2 34.7 L54.7 29.1 L51.7 23.6 L51.0 18.0 L50.0 16.0 L49.0 18.0 L48.3 23.6 L45.3 29.1 L46.8 34.7 L43.6 40.2 L46.4 45.8 L44.0 51.3 L47.3 56.9 L46.5 62.4Z"/><path d="M50.0 68.0 L55.8 64.8 L57.9 59.6 L63.4 56.3 L64.1 50.2 L68.9 46.5 L69.1 40.1 L72.4 35.5 L72.9 29.3 L73.5 27.3 L72.1 28.8 L67.0 32.3 L64.7 37.5 L59.2 40.8 L58.4 46.9 L53.5 50.5 L53.3 56.9 L49.8 61.4Z"/><path d="M50.0 68.0 L50.2 61.4 L46.7 56.9 L46.5 50.5 L41.6 46.9 L40.8 40.8 L35.3 37.5 L33.0 32.3 L27.9 28.8 L26.5 27.3 L27.1 29.3 L27.6 35.5 L30.9 40.1 L31.1 46.5 L35.9 50.2 L36.6 56.3 L42.1 59.6 L44.2 64.8Z"/><path d="M50.0 68.0 L56.0 67.9 L60.0 64.6 L65.7 64.0 L68.9 59.4 L74.0 57.9 L77.0 53.0 L80.9 49.6 L82.2 47.9 L80.1 48.3 L75.4 50.3 L69.6 50.8 L66.0 54.8 L60.5 55.6 L57.5 60.5 L52.7 62.7Z"/><path d="M50.0 68.0 L47.3 62.7 L42.5 60.5 L39.5 55.6 L34.0 54.8 L30.4 50.8 L24.6 50.3 L19.9 48.3 L17.8 47.9 L19.1 49.6 L23.0 53.0 L26.0 57.9 L31.1 59.4 L34.3 64.0 L40.0 64.6 L44.0 67.9Z"/><path d="M50.0 68.0 L54.6 70.6 L58.9 69.5 L63.4 70.9 L67.7 68.3 L72.0 67.1 L73.9 66.3 L71.9 65.9 L67.5 65.3 L62.9 63.3 L58.6 65.2 L54.2 64.8Z"/><path d="M50.0 68.0 L45.8 64.8 L41.4 65.2 L37.1 63.3 L32.5 65.3 L28.1 65.9 L26.1 66.3 L28.0 67.1 L32.3 68.3 L36.6 70.9 L41.1 69.5 L45.4 70.6Z"/></g><g stroke="#A8E6B0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".75"><path d="M50 68 L50.0 17.0"/><path d="M50 68 L73.0 28.2"/><path d="M50 68 L27.0 28.2"/><path d="M50 68 L81.4 48.4"/><path d="M50 68 L18.6 48.4"/><path d="M50 68 L72.9 66.4"/><path d="M50 68 L27.1 66.4"/></g><path d="M50 68 L50 94" stroke="#2B7A3B" stroke-width="3.4" stroke-linecap="round" fill="none"/></symbol><symbol id="leafpx" viewBox="0 2 21 18" shape-rendering="crispEdges"><rect x="9" y="2" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="2" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="9" y="3" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="3" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="9" y="4" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="4" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="4" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="5" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="14" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="5" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="6" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="6" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="6" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="14" y="6" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="7" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="13" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="7" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="8" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="12" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="8" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="9" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="9" width="1.02" height="1.02" fill="#27D9FF"/><rect x="2" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="3" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="4" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="10" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="16" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="17" y="10" width="1.02" height="1.02" fill="#27D9FF"/><rect x="3" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="4" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="11" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="16" y="11" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="12" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="12" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="13" width="1.02" height="1.02" fill="#D9F9FF"/><rect x="11" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="13" width="1.02" height="1.02" fill="#27D9FF"/><rect x="4" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="5" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="6" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="7" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="8" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="9" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="11" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="12" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="13" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="14" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="15" y="14" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="15" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="16" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="17" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="18" width="1.02" height="1.02" fill="#27D9FF"/><rect x="10" y="19" width="1.02" height="1.02" fill="#27D9FF"/></symbol></defs></svg>
 <div class="wrap">
   <header class="top">
     <div>
@@ -509,6 +545,8 @@ dialog#libDlg{width:min(1040px,calc(100vw - 28px))}
 <dialog id="habitDlg" aria-labelledby="habitTitle">
   <form class="dlg" id="habitForm">
     <h2 id="habitTitle">Novo hábito</h2>
+    <p class="hint hidden" id="editDay"></p>
+    <div class="seriesnote hidden" id="seriesNote"><span id="seriesTxt"></span><button type="button" class="btn sm" id="seriesReset">Voltar a repetir sempre</button></div>
     <div class="row2">
       <div class="field"><span class="l">Ícone</span><input type="hidden" id="fEmoji"><button type="button" class="emojibtn" id="emojiBtn" aria-expanded="false" aria-controls="emojiPanel" aria-label="Escolher ícone"></button></div>
       <div class="field"><label for="fName">Nome do hábito</label><input type="text" id="fName" required maxlength="60" placeholder="Ex.: Beber 2 litros de água"></div>
@@ -584,6 +622,27 @@ dialog#libDlg{width:min(1040px,calc(100vw - 28px))}
     </div>
   </form>
 </dialog>
+
+<!-- Evento recorrente: só este, este e os seguintes, ou todos -->
+<dialog id="scopeDlg" aria-labelledby="scopeTitle">
+  <form class="dlg" id="scopeForm">
+    <h2 id="scopeTitle">Excluir evento</h2>
+    <p class="hint" id="scopeHint"></p>
+    <div class="field hidden" id="scopeDayBox"><label for="scopeDay">Qual dia</label><select id="scopeDay"></select></div>
+    <div class="scopes" role="radiogroup" aria-labelledby="scopeTitle">
+      <label class="scope"><input type="radio" name="scope" value="one"><span><b>Só este evento</b><small id="scOne"></small></span></label>
+      <label class="scope"><input type="radio" name="scope" value="next"><span><b>Este e os seguintes</b><small id="scNext"></small></span></label>
+      <label class="scope"><input type="radio" name="scope" value="all"><span><b>Todos os eventos</b><small id="scAll"></small></span></label>
+    </div>
+    <div class="actions">
+      <span class="sp"></span>
+      <button type="button" class="btn" id="cancelScope">Cancelar</button>
+      <button type="submit" class="btn primary" id="scopeOk">Excluir</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="undo hidden" id="undoBar" role="status"><span id="undoMsg"></span><button type="button" class="btn sm primary" id="undoBtn">Desfazer</button></div>
 
 <!-- Meus hábitos: editor em massa -->
 <dialog id="libDlg" aria-labelledby="libTitle">
@@ -742,6 +801,13 @@ function norm(s){
   if(!s.local || typeof s.local !== 'object') s.local = {};
   if(!s.mac || typeof s.mac !== 'object') s.mac = {};
   if(!s.basics || typeof s.basics !== 'object') s.basics = {};
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  s.habits.forEach(h => {
+    if(h.past && !Array.isArray(h.past)) delete h.past;
+    if(h.past) h.past = h.past.filter(p => isObj(p) && p.until && isObj(p.v) && Array.isArray(p.v.days)).sort((a, b) => a.until < b.until ? -1 : 1);
+    if(h.ov && !isObj(h.ov)) delete h.ov;
+    if(h.skip && !isObj(h.skip)) delete h.skip;
+  });
   const HEX = /^#[0-9a-f]{6}$/i;
   s.palette = Array.isArray(s.palette) && s.palette.length === PALETTE.length ? s.palette.map((c, i) => HEX.test(c) ? c : PALETTE[i]) : PALETTE.slice();
   s.tags.forEach((t, i) => { if(!HEX.test(t.color || '')) t.color = s.palette.find(c => !s.tags.some(x => x !== t && x.color === c)) || s.palette[i % s.palette.length]; });
@@ -749,7 +815,7 @@ function norm(s){
   return s;
 }
 function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if(valid(s)) return norm(s); } catch(e){} return defaultState(); }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function save(){ hideUndo(); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
 function loadUI(){
   const t = today();
   const base = {view:'week', filter:[], rs:fmt(addDays(t,-13)), re:fmt(t), layers:{habits:true, local:true, mac:true, astro:true, basics:true}};
@@ -846,7 +912,7 @@ if(window.HTMLDialogElement){
 let state = load();
 let ui = loadUI();
 let anchor = today();
-let editingId = null;
+let editingId = null, editCtx = null, editView = null;
 
 /* ---------- consultas ---------- */
 const pal = () => state.palette;
@@ -864,11 +930,26 @@ function lastLabel(best){
   if(best === fmt(addDays(today(), -1))) return 'ontem';
   const d = parse(best); return `${d.getDate()} ${mShort(d)}`;
 }
-const scheduled = (h, ds) => !isFree(h) && pinned(h) && ds >= h.start && h.days.includes(parse(ds).getDay());
+/* Hábitos recorrentes com exceções:
+   h.skip = {dia: 1}               dias excluídos um a um
+   h.end  = 'AAAA-MM-DD'           último dia da série ("excluir este e os seguintes")
+   h.ov   = {dia: {campos}}        dias editados um a um
+   h.past = [{until, v:{campos}}]  como o hábito era antes de "editar este e os seguintes" (until não incluso) */
+const ONE_KEYS = ['name','emoji','color','tagId','period','note'];
+const VER_KEYS = [...ONE_KEYS, 'days'];
+const baseOf = h => h._b || h;
+const recurring = h => !isFree(h) && pinned(h);
+const pastAt = (h, ds) => (baseOf(h).past || []).find(p => ds < p.until);
+function verAt(h, ds){ const b = baseOf(h), p = pastAt(b, ds); return p ? Object.assign({}, b, p.v, {_b: b}) : b; }
+function at(h, ds){ const b = baseOf(h), v = verAt(b, ds), o = b.ov && b.ov[ds]; return o ? Object.assign({}, v, o, {_b: b}) : v; }
+const scheduled = (h, ds) => {
+  const b = baseOf(h);
+  return recurring(b) && ds >= b.start && !(b.end && ds > b.end) && !(b.skip && b.skip[ds]) && verAt(b, ds).days.includes(parse(ds).getDay());
+};
 const isDone = (h, ds) => !!(state.done[ds] && state.done[ds][h.id]);
 let searchQ = '', searchOpen = false, lastDates = [];
 const nrm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const hay = h => nrm(`${h.name} ${h.note || ''} ${tagOf(h).name}`);
+const hay = h => { const b = baseOf(h); return nrm([b, ...(b.past || []).map(p => p.v), ...Object.values(b.ov || {})].map(v => `${v.name || ''} ${v.note || ''} ${v.tagId === undefined ? '' : tagOf(v).name}`).join(' ')); };
 const MONTHS = ['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const monthIdx = t => t.length < 3 ? -1 : MONTHS.findIndex(m => m.startsWith(t));
 function parseDateQuery(raw){
@@ -923,12 +1004,28 @@ const cmpHabits = (a, b) => {
   // dentro do mesmo assunto: a cor com mais hábitos vem primeiro
   return colorCount(b) - colorCount(a) || hueKey(hc(a)) - hueKey(hc(b)) || String(hc(a)).localeCompare(String(hc(b))) || a.name.localeCompare(b.name, 'pt-BR', {sensitivity: 'base'});
 };
-function visibleHabits(){
+function passFilter(){
   const f = ui.filter.filter(id => tagIndex(id) >= 0);
   const sq = activeSearch();
-  return state.habits
-    .filter(h => (!f.length || f.includes(h.tagId)) && (!sq || hay(h).includes(sq)))
-    .sort(cmpHabits);
+  return h => (!f.length || f.includes(h.tagId)) && (!sq || hay(h).includes(sq));
+}
+// com um dia, devolve cada hábito como ele é naquele dia
+function visibleHabits(ds){ return (ds ? state.habits.map(h => at(h, ds)) : state.habits.slice()).filter(passFilter()).sort(cmpHabits); }
+// linhas da grade: se o hábito mudou no meio do período, cada versão ganha a sua linha
+function gridRows(dss){
+  const ok = passFilter(), rows = [];
+  const look = v => JSON.stringify([v.name, v.emoji, hc(v), v.tagId]);
+  state.habits.slice().sort(cmpHabits).forEach(h => {
+    if(!recurring(h)){ if(ok(h) && (pinned(h) || dss.some(ds => entries(h, ds) > 0))) rows.push({v: h, days: new Set(dss)}); return; }
+    const by = new Map();
+    dss.filter(ds => scheduled(h, ds)).forEach(ds => {
+      const v = verAt(h, ds), k = look(v);
+      if(!by.has(k)) by.set(k, {v, days: new Set()});
+      by.get(k).days.add(ds);
+    });
+    by.forEach(r => { if(ok(r.v)) rows.push(r); });
+  });
+  return rows;
 }
 function currentRange(){
   if(ui.view === 'day') return [anchor, anchor];
@@ -985,18 +1082,20 @@ function basicsLine(ds){
 const ASTRO = [["2026-10-02","06:14","Quadratura Mercúrio-Marte"],["2026-10-02","17:42","Quadratura Mercúrio-Plutão"],["2026-10-02","19:17","Trígono Marte-Netuno"],["2026-10-03","04:16","Início de Vênus retrógrado em Escorpião"],["2026-10-03","07:38","Oposição Marte-Plutão"],["2026-10-04","09:28","Oposição Sol-Saturno"],["2026-10-06","21:10","Conjunção Mercúrio-Vênus"],["2026-10-10","12:49","Lua Nova em Libra"],["2026-10-10","18:30","Quadratura Vênus-Marte"],["2026-10-15","23:40","Fim de Plutão retrógrado em Aquário"],["2026-10-16","05:32","Trígono Marte-Saturno"],["2026-10-20","03:55","Quadratura Vênus-Plutão"],["2026-10-23","06:38","Sol entra em Escorpião"],["2026-10-24","00:43","Conjunção Sol-Vênus"],["2026-10-24","04:12","Mercúrio retrógrado em Escorpião"],["2026-10-25","06:10","Vênus retrógrado retorna para Libra"],["2026-10-26","01:11","Lua Cheia em Touro"],["2026-10-26","09:11","Quadratura Sol-Plutão"],["2026-10-30","14:19","Quadratura Mercúrio-Marte"],["2026-11-04","11:24","Conjunção Sol-Mercúrio"],["2026-11-09","04:01","Lua Nova em Escorpião"],["2026-11-13","12:54","Fim de Mercúrio retrógrado em Escorpião"],["2026-11-13","21:27","Fim de Vênus retrógrado em Libra"],["2026-11-16","03:23","Conjunção Marte-Júpiter"],["2026-11-18","06:38","Quadratura Sol-Júpiter"],["2026-11-19","14:48","Quadratura Sol-Marte"],["2026-11-22","04:24","Sol entra em Sagitário"],["2026-11-23","21:07","Trígono Sol-Netuno"],["2026-11-24","11:53","Lua Cheia em Gêmeos"],["2026-11-25","19:41","Oposição Sol-Urano"],["2026-11-25","20:37","Marte entra em Virgem"],["2026-11-29","08:20","Trígono Urano-Plutão"],["2026-11-30","03:05","Trígono Sol-Saturno"],["2026-12-04","04:02","Quadratura Mercúrio-Júpiter"],["2026-12-04","05:13","Vênus entra em Escorpião"],["2026-12-04","16:28","Quadratura Marte-Urano"],["2026-12-06","05:34","Mercúrio entra em Sagitário"],["2026-12-07","07:15","Trígono Mercúrio-Netuno"],["2026-12-08","07:28","Oposição Mercúrio-Urano"],["2026-12-08","21:51","Lua Nova em Sagitário"],["2026-12-09","10:40","Quadratura Mercúrio-Marte"],["2026-12-09","15:37","Quadratura Vênus-Plutão"],["2026-12-10","20:31","Fim de Saturno retrógrado em Áries"],["2026-12-11","10:25","Trígono Mercúrio-Saturno"],["2026-12-12","19:17","Fim de Netuno retrógrado em Áries"],["2026-12-12","21:56","Júpiter retrógrado em Leão"],["2026-12-18","18:20","Trígono Sol-Júpiter"],["2026-12-21","17:50","Sol entra em Capricórnio"],["2026-12-23","08:36","Quadratura Sol-Netuno"],["2026-12-23","15:02","Trígono Mercúrio-Júpiter"],["2026-12-23","22:27","Lua Cheia em Câncer"],["2026-12-25","15:23","Mercúrio entra em Capricórnio"],["2026-12-26","16:46","Quadratura Mercúrio-Netuno"],["2026-12-29","20:27","Quadratura Sol-Saturno"],["2026-12-30","20:54","Quadratura Mercúrio-Saturno"],["2026-12-31","09:02","Trígono Sol-Marte"],["2026-12-31","20:29","Trígono Mercúrio-Marte"]];
 const ASTRO_BY_DAY = {};
 ASTRO.forEach(([d, t, x]) => (ASTRO_BY_DAY[d] = ASTRO_BY_DAY[d] || []).push({t, x}));
-function astroSym(x){
-  if(/^Lua Nova/i.test(x)) return '🌑';
-  if(/^Lua Cheia/i.test(x)) return '🌕';
-  if(/retr/i.test(x)) return '℞';
-  if(/entra/i.test(x)) return '➜';
-  if(/^Quadratura/i.test(x)) return '□';
-  if(/^Oposi/i.test(x)) return '☍';
-  if(/^Tr[ií]gono/i.test(x)) return '△';
-  if(/^Conjun/i.test(x)) return '☌';
-  return '✦';
+const astroIcon = id => `<svg class="asym" width="22" height="22" aria-hidden="true"><use href="#as-${id}"/></svg>`;
+const astroSym = x => astroIcon(astroKind(x));
+function astroKind(x){
+  if(/^Lua Nova/i.test(x)) return 'nova';
+  if(/^Lua Cheia/i.test(x)) return 'cheia';
+  if(/retr/i.test(x)) return 'retro';
+  if(/entra/i.test(x)) return 'entra';
+  if(/^Quadratura/i.test(x)) return 'quad';
+  if(/^Oposi/i.test(x)) return 'opos';
+  if(/^Tr[ií]gono/i.test(x)) return 'trig';
+  if(/^Conjun/i.test(x)) return 'conj';
+  return 'outro';
 }
-const ASTRO_LEGEND = [['🌑','Lua nova'],['🌕','Lua cheia'],['℞','Retrógrado'],['➜','Entrada em signo'],['□','Quadratura'],['△','Trígono'],['☍','Oposição'],['☌','Conjunção']];
+const ASTRO_LEGEND = [['nova','Lua nova'],['cheia','Lua cheia'],['retro','Retrógrado'],['entra','Entrada em signo'],['quad','Quadratura'],['trig','Trígono'],['opos','Oposição'],['conj','Conjunção']];
 function setMac(ds, lv, toggle = true){
   const clear = !lv || (toggle && state.mac[ds] === lv);
   if(clear) delete state.mac[ds]; else state.mac[ds] = lv;
@@ -1055,7 +1154,7 @@ function renderLayers(){
     leg += [...used.values()].map(p => `<span class="lg"><i style="background:${p.color}"></i>${esc(placeLabel(p))}</span>`).join('');
   }
   if(L.mac) leg += LEVELS.map(l => `<span class="lg">${leaf(l.id, 16)}${l.label}</span>`).join('');
-  if(L.astro) leg += ASTRO_LEGEND.map(([g, t]) => `<span class="lg"><span class="ag">${g}</span>${t}</span>`).join('');
+  if(L.astro) leg += ASTRO_LEGEND.map(([g, t]) => `<span class="lg"><span class="ag">${astroIcon(g)}</span>${t}</span>`).join('');
   $('#layers').innerHTML = `<div class="top2">${chip('habits', CHECK.replace('<svg', '<svg width="16" height="16"'), 'Hábitos')}${chip('local', '📍', 'Local')}${chip('mac', leaf('high', 18), 'Mac')}${chip('basics', '🪥', 'Basiquinhos')}${chip('astro', '✨', 'Astro')}${L.local ? '<button class="btn sm" id="openLocal" type="button">Definir local</button>' : ''}</div>${leg ? `<div class="legend">${leg}</div>` : ''}`;
 }
 
@@ -1103,7 +1202,7 @@ function viewDay(){
   return html;
 }
 function habitsDay(){
-  const ds = fmt(anchor), vis = visibleHabits();
+  const ds = fmt(anchor), vis = visibleHabits(ds);
   const hs = vis.filter(h => scheduled(h, ds));
   const free = vis.filter(h => isFree(h) && pinned(h));
   const other = vis.filter(h => !pinned(h) && entries(h, ds) > 0);
@@ -1118,7 +1217,8 @@ function habitsDay(){
         <button class="check" type="button" data-toggle data-h="${h.id}" data-d="${ds}" aria-pressed="${done}" aria-label="Marcar ${esc(h.name)} como feito">${CHECK}</button>
         <div class="meta"><div class="name">${esc(h.emoji)} ${esc(h.name)}</div>
         <div class="sub"><span class="pill" style="--c:${hc(h)}">${esc(t.name)}</span>${h.note ? `<span>${esc(h.note)}</span>` : ''}</div></div>
-        <button class="btn ghost iconbtn" style="border:0" type="button" data-edit="${h.id}" aria-label="Editar ${esc(h.name)}">${PENCIL}</button>
+        <button class="btn ghost iconbtn" style="border:0" type="button" data-edit="${h.id}" data-d="${ds}" title="Editar" aria-label="Editar ${esc(h.name)}">${PENCIL}</button>
+        <button class="btn ghost iconbtn" style="border:0" type="button" data-del="${h.id}" data-d="${ds}" title="Excluir" aria-label="Excluir ${esc(h.name)}">${TRASH}</button>
       </li>`;
     }).join('')}</ul></section>`;
   }).join('');
@@ -1133,11 +1233,11 @@ function viewGrid(){
   const days = all.slice(0, MAX_DAYS);
   const dss = days.map(fmt), tds = fmt(today());
   const L = ui.layers;
-  const hs = !L.habits ? [] : visibleHabits().filter(h => pinned(h) ? (isFree(h) || dss.some(ds => scheduled(h, ds))) : dss.some(ds => entries(h, ds) > 0));
+  const hs = !L.habits ? [] : gridRows(dss);
   if(!hs.length && !L.local && !L.mac && !L.astro && !L.basics) return `<div class="panel empty"><h2>Nada previsto neste período</h2><p>Mude o período ou crie um hábito novo.</p><button class="btn primary" type="button" data-new>+ Novo hábito</button></div>`;
   const showMonth = days.length > 8;
   const head = days.map((d,i) => `<th class="${dss[i] === tds ? 'today' : ''}${lpc(dss[i])}"${lps(dss[i])} scope="col">${showMonth && (d.getDate() === 1 || i === 0) ? `<em>${mShort(d)}</em>` : ''}${WD[d.getDay()]}<b>${d.getDate()}</b></th>`).join('');
-  const rows = hs.map(h => {
+  const rows = hs.map(({v: h, days: own}) => {
     const t = tagOf(h);
     const cells = dss.map(ds => {
       const cls = ds === tds ? 'today' : '';
@@ -1145,15 +1245,15 @@ function viewGrid(){
         const n = entries(h, ds);
         return `<td class="${cls}${lpc(ds)}"${lps(ds)}><button class="cell add" type="button" data-add data-h="${h.id}" data-d="${ds}" aria-pressed="${n > 0}" aria-label="Registrar ${esc(h.name)}, ${ds}" title="Clique para somar um registro. Shift+clique tira um.">${n > 1 ? `<b>${n}</b>` : n ? CHECK : PLUS}</button></td>`;
       }
-      if(!scheduled(h, ds)) return `<td class="${cls}${lpc(ds)}"${lps(ds)}><span class="none"></span></td>`;
-      const done = isDone(h, ds);
-      return `<td class="${cls}${lpc(ds)}"${lps(ds)}><button class="cell" type="button" data-toggle data-h="${h.id}" data-d="${ds}" aria-pressed="${done}" aria-label="${esc(h.name)}, ${ds}" title="${esc(h.name)} · ${parse(ds).toLocaleDateString('pt-BR')}">${CHECK}</button></td>`;
+      if(!own.has(ds)) return `<td class="${cls}${lpc(ds)}"${lps(ds)}><span class="none"></span></td>`;
+      const done = isDone(h, ds), o = at(h, ds), ed = !!(baseOf(h).ov && baseOf(h).ov[ds]);
+      return `<td class="${cls}${lpc(ds)}"${lps(ds)}><button class="cell${ed ? ' ovr' : ''}"${ed ? ` style="--c:${hc(o)}"` : ''} type="button" data-toggle data-h="${h.id}" data-d="${ds}" aria-pressed="${done}" aria-label="${esc(o.name)}, ${ds}" title="${esc(o.name)}${ed ? ' (editado neste dia)' : ''} · ${parse(ds).toLocaleDateString('pt-BR')}">${CHECK}</button></td>`;
     }).join('');
-    return `<tr style="--c:${hc(h)}"><th class="hcell" scope="row"><button type="button" class="rowhead" data-edit="${h.id}" title="Editar hábito"><span>${esc(h.emoji)}</span><span style="min-width:0"><span class="nm" style="display:block">${esc(h.name)}</span><span class="tg">${esc(t.name)}${entryMode(h) ? ' (avulso)' : ''}</span></span></button></th>${cells}</tr>`;
+    return `<tr style="--c:${hc(h)}"><th class="hcell" scope="row"><button type="button" class="rowhead" data-edit="${h.id}"${recurring(h) ? ` data-pick="${own.has(tds) ? tds : [...own][0]}"` : ''} title="Editar hábito"><span>${esc(h.emoji)}</span><span style="min-width:0"><span class="nm" style="display:block">${esc(h.name)}</span><span class="tg">${esc(t.name)}${entryMode(h) ? ' (avulso)' : ''}</span></span></button></th>${cells}</tr>`;
   }).join('');
   const foot = dss.map(ds => {
     let tot = 0, dn = 0;
-    hs.forEach(h => { if(scheduled(h, ds)){ tot++; if(isDone(h, ds)) dn++; } });
+    hs.forEach(({v, days}) => { if(recurring(v) && days.has(ds)){ tot++; if(isDone(v, ds)) dn++; } });
     return `<td class="${ds === tds ? 'today' : ''}${lpc(ds)}"${lps(ds)}>${tot ? `${dn}/${tot}` : ''}</td>`;
   }).join('');
   let layerRows = '';
@@ -1169,11 +1269,11 @@ function viewGrid(){
       return `<td class="${dcls(ds)}"${lps(ds)}><button class="bcell ${v ? 'on' : 'empty'}" style="--c:${b.color}" type="button" ${attrs} title="${nm}" aria-label="${nm}">${v ? txt : '+'}</button></td>`; }).join('')}</tr>`;
   });
   const minW = 180 + days.length * 40;
-  return `<div class="panel"><div class="gridwrap"><table class="grid" style="min-width:${minW}px"><thead><tr><th class="hcell"></th>${head}</tr></thead><tbody>${layerRows}${rows}</tbody>${hs.length ? `<tfoot><tr><th class="hcell" scope="row">Feitos no dia</th>${foot}</tr></tfoot>` : ''}</table></div>${all.length > MAX_DAYS ? `<div class="note-clamp">Mostrando os primeiros ${MAX_DAYS} dias do intervalo.</div>` : ''}</div>`;
+  return `<div class="panel"><div class="gridwrap"><table class="grid" style="min-width:${minW}px"><thead><tr><th class="hcell"></th>${head}</tr></thead><tbody>${layerRows}${rows}</tbody>${hs.length ? `<tfoot><tr><th class="hcell" scope="row">Feitos no dia</th>${foot}</tr></tfoot>` : ''}</table></div>${hs.some(r => recurring(r.v)) ? '<div class="gridhint">Para editar ou excluir um dia só, clique nele com o botão direito (no celular, toque e segure).</div>' : ''}${all.length > MAX_DAYS ? `<div class="note-clamp">Mostrando os primeiros ${MAX_DAYS} dias do intervalo.</div>` : ''}</div>`;
 }
 
 function viewMonth(){
-  const hs = ui.layers.habits ? visibleHabits() : [];
+  const varied = state.habits.some(h => h.past || h.ov), base = ui.layers.habits ? visibleHabits() : [];
   const first = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
   const dim = new Date(anchor.getFullYear(), anchor.getMonth()+1, 0).getDate();
   const cells = Math.ceil((first.getDay() + dim) / 7) * 7;
@@ -1183,6 +1283,7 @@ function viewMonth(){
     const d = addDays(start, i), ds = fmt(d);
     const pl = ui.layers.local ? placeAt(ds) : null, mv = ui.layers.mac ? state.mac[ds] : null;
     const evs = ui.layers.astro ? (ASTRO_BY_DAY[ds] || []) : [], bl = ui.layers.basics ? basicsLine(ds) : '';
+    const hs = varied && ui.layers.habits ? visibleHabits(ds) : base;
     const sched = hs.filter(h => scheduled(h, ds));
     const dn = sched.filter(h => isDone(h, ds)).length;
     const list = hs.filter(h => scheduled(h, ds) || (entryMode(h) && entries(h, ds) > 0));
@@ -1281,7 +1382,8 @@ $('#view').addEventListener('click', e => {
   const mo = e.target.closest('[data-mac]'); if(mo){ setMac(mo.dataset.d, mo.dataset.mac); return; }
   const bp = e.target.closest('[data-bpop]'); if(bp){ openBPop(bp, bp.dataset.kind, bp.dataset.b, bp.dataset.d); return; }
   const bb = e.target.closest('[data-b]'); if(bb){ adjBasic(bb.dataset.d, bb.dataset.b, Number(bb.dataset.delta)); return; }
-  const ed = e.target.closest('[data-edit]'); if(ed){ openHabit(ed.dataset.edit); return; }
+  const rm = e.target.closest('[data-del]'); if(rm){ askDelete(rm.dataset.del, {ds: rm.dataset.d}); return; }
+  const ed = e.target.closest('[data-edit]'); if(ed){ openHabit(ed.dataset.edit, ed.dataset.d ? {ds: ed.dataset.d} : ed.dataset.pick ? {pick: ed.dataset.pick} : null); return; }
   if(e.target.closest('[data-new]')){ openHabit(); return; }
   if(e.target.closest('[data-entry]')){ openEntry(); return; }
   const dy = e.target.closest('[data-day]');
@@ -1292,9 +1394,155 @@ $('#view').addEventListener('keydown', e => {
 });
 
 $('#view').addEventListener('contextmenu', e => {
+  const tg = e.target.closest('[data-toggle]');
+  if(tg && ui.view !== 'day'){ e.preventDefault(); openInstPop(tg, tg.dataset.h, tg.dataset.d); return; }
   const ad = e.target.closest('[data-add]'); if(!ad) return;
   e.preventDefault(); addEntry(ad.dataset.h, ad.dataset.d, -1);
 });
+
+/* ---------- menu de um evento (semana, mês e intervalo) ---------- */
+const TRASH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>';
+const instPop = document.createElement('div');
+instPop.className = 'macpop instpop hidden'; instPop.setAttribute('role', 'menu');
+document.body.appendChild(instPop);
+let instInfo = null, instAt = 0;
+function closeInstPop(){ instPop.classList.add('hidden'); instInfo = null; }
+function openInstPop(btn, id, ds){
+  const h = state.habits.find(x => x.id === id); if(!h) return;
+  closeMacPop(); closeBPop();
+  instInfo = {id, ds}; instAt = performance.now();
+  const v = at(h, ds);
+  instPop.innerHTML = `<div class="apt">${esc(v.emoji)} ${esc(v.name)}<br>${dayName(ds)}</div><button type="button" role="menuitem" data-inst="edit">${PENCIL}<span>Editar</span></button><button type="button" role="menuitem" data-inst="del" class="danger">${TRASH}<span>Excluir</span></button>`;
+  placePop(instPop, btn); sfx('pop');
+  instPop.querySelector('button').focus({preventScroll: true});
+}
+instPop.addEventListener('click', e => {
+  const b = e.target.closest('[data-inst]'); if(!b || !instInfo) return;
+  const {id, ds} = instInfo; closeInstPop();
+  if(b.dataset.inst === 'edit') openHabit(id, {ds}); else askDelete(id, {ds});
+});
+document.addEventListener('click', e => { if(instInfo && !e.composedPath().includes(instPop)) closeInstPop(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeInstPop(); });
+window.addEventListener('scroll', () => { if(performance.now() - instAt > 250) closeInstPop(); }, true);
+window.addEventListener('resize', closeInstPop);
+// o iPhone não avisa do toque longo, então ele é medido aqui
+let pressT = 0, pressXY = null, pressed = false;
+const stopPress = () => { clearTimeout(pressT); pressXY = null; };
+$('#view').addEventListener('pointerdown', e => {
+  pressed = false; stopPress();
+  const tg = e.pointerType === 'touch' && ui.view !== 'day' && e.target.closest('[data-toggle]'); if(!tg) return;
+  pressXY = [e.clientX, e.clientY];
+  pressT = setTimeout(() => { pressed = true; if(!instInfo) openInstPop(tg, tg.dataset.h, tg.dataset.d); }, 480);
+});
+$('#view').addEventListener('pointermove', e => { if(pressXY && Math.hypot(e.clientX - pressXY[0], e.clientY - pressXY[1]) > 9) stopPress(); });
+['pointerup','pointercancel'].forEach(n => $('#view').addEventListener(n, stopPress));
+$('#view').addEventListener('click', e => { if(pressed){ pressed = false; e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ---------- só este, este e os seguintes, ou todos ---------- */
+const scopeDlg = $('#scopeDlg');
+let scopeJob = null;
+const shortDay = ds => parse(ds).toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'});
+// ctx.ds: dia certo. ctx.pick: dia sugerido, que a pessoa pode trocar na janela.
+function askScope(job){
+  scopeJob = job;
+  const {h, ctx, kind} = job, del = kind === 'del', fixed = !!ctx.ds;
+  const cur = ctx.ds || ctx.pick, v = at(h, cur);
+  $('#scopeTitle').textContent = del ? 'Excluir evento' : 'Salvar alterações';
+  $('#scopeHint').textContent = `${v.emoji} ${v.name} se repete na agenda. ${del ? 'O que você quer excluir?' : 'Onde a mudança deve valer?'}`;
+  $('#scopeDayBox').classList.toggle('hidden', fixed);
+  const days = fixed ? [cur] : eachDay(currentRange(), MAX_DAYS).map(fmt).filter(ds => scheduled(h, ds));
+  $('#scopeDay').innerHTML = days.map(ds => `<option value="${ds}">${cap(shortDay(ds))}</option>`).join('');
+  $('#scopeDay').value = cur;
+  const dis = job.allow ? ['one','next','all'].filter(k => !job.allow.includes(k)) : [];
+  document.querySelectorAll('#scopeDlg [name=scope]').forEach(i => { i.disabled = dis.includes(i.value); });
+  const want = !del && !fixed ? 'all' : 'one';
+  const pick = dis.includes(want) ? ['one','next','all'].find(k => !dis.includes(k)) : want;
+  $(`#scopeDlg [name=scope][value=${pick}]`).checked = true;
+  $('#scopeOk').textContent = del ? 'Excluir' : 'Salvar';
+  $('#scopeOk').classList.toggle('del', del);
+  drawScopes();
+  scopeDlg.showModal();
+}
+function drawScopes(){
+  const {kind, allow} = scopeJob, del = kind === 'del', d = shortDay($('#scopeDay').value);
+  const no = k => allow && !allow.includes(k);
+  $('#scOne').textContent = no('one') ? 'Indisponível: os dias da semana, a data de início e a forma de acompanhar são da série.' : `${cap(d)}. Os outros dias ficam como estão.`;
+  $('#scNext').textContent = no('next') ? 'Indisponível: a data de início e a forma de acompanhar valem para o hábito todo.' : `De ${d} em diante. O que veio antes fica guardado.`;
+  $('#scAll').textContent = del ? 'Apaga o hábito e todo o histórico dele.' : 'Vale para o hábito inteiro, inclusive os dias passados.';
+}
+$('#scopeDay').addEventListener('change', drawScopes);
+$('#cancelScope').onclick = () => scopeDlg.close();
+$('#scopeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const job = scopeJob, scope = $('#scopeDlg [name=scope]:checked').value, ds = $('#scopeDay').value;
+  scopeDlg.close();
+  job.run(scope, ds);
+});
+
+const hasBefore = (h, ds) => { for(let d = parse(h.start), e = parse(ds); d < e; d = addDays(d, 1)) if(scheduled(h, fmt(d))) return true; return false; };
+function dropDone(id, test){ Object.keys(state.done).forEach(ds => { if(!test(ds)) return; delete state.done[ds][id]; if(!Object.keys(state.done[ds]).length) delete state.done[ds]; }); }
+function cleanOv(h, keys, test = () => true){
+  if(!h.ov) return;
+  Object.keys(h.ov).forEach(ds => { if(!test(ds)) return; keys.forEach(k => delete h.ov[ds][k]); if(!Object.keys(h.ov[ds]).length) delete h.ov[ds]; });
+  if(!Object.keys(h.ov).length) delete h.ov;
+}
+// muda o hábito inteiro, incluindo versões antigas e dias editados
+function patchAll(h, ch){
+  const keys = VER_KEYS.filter(k => k in ch);
+  Object.assign(h, ch);
+  (h.past || []).forEach(p => keys.forEach(k => { p.v[k] = ch[k]; }));
+  cleanOv(h, keys);
+  if(h.end && h.start > h.end) delete h.end;
+}
+function patchFrom(h, ds, ch){
+  if(!hasBefore(h, ds)){ patchAll(h, ch); return; }
+  const past = h.past || (h.past = []);
+  if(!past.some(p => p.until === ds)){
+    const cur = verAt(h, ds), v = {};
+    VER_KEYS.forEach(k => { v[k] = k === 'days' ? cur.days.slice() : k === 'color' ? hc(cur) : cur[k]; });
+    past.push({until: ds, v}); past.sort((a, b) => a.until < b.until ? -1 : 1);
+  }
+  past.forEach(p => { if(p.until > ds) Object.assign(p.v, ch); });
+  Object.assign(h, ch);
+  cleanOv(h, Object.keys(ch), d => d >= ds);
+}
+function patchOne(h, ds, ch){ (h.ov || (h.ov = {}))[ds] = Object.assign({}, h.ov[ds], ch); }
+function removeScope(h, scope, ds){
+  if(scope === 'one'){
+    (h.skip || (h.skip = {}))[ds] = 1;
+    cleanOv(h, ONE_KEYS, d => d === ds);
+    dropDone(h.id, d => d === ds);
+  } else if(scope === 'next' && hasBefore(h, ds)){
+    h.end = fmt(addDays(parse(ds), -1));
+    cleanOv(h, ONE_KEYS, d => d >= ds);
+    dropDone(h.id, d => d >= ds);
+  } else {
+    state.habits = state.habits.filter(x => x.id !== h.id);
+    dropDone(h.id, () => true);
+  }
+}
+function askDelete(id, ctx){
+  const h = state.habits.find(x => x.id === id); if(!h) return;
+  askScope({kind: 'del', h, ctx, run(scope, ds){
+    const snap = JSON.stringify(state), name = at(h, ds).name;
+    removeScope(h, scope, ds);
+    sfx('del'); save(); if(habitDlg.open) habitDlg.close(); renderFilters(); renderView();
+    showUndo(scope === 'one' ? `“${name}” saiu de ${shortDay(ds)}.` : scope === 'next' ? `“${name}” não se repete mais a partir de ${shortDay(ds)}.` : `“${name}” foi excluído.`, snap);
+  }});
+}
+
+/* ---------- desfazer ---------- */
+let undoSnap = null, undoT = 0;
+function showUndo(msg, snap){
+  undoSnap = snap; clearTimeout(undoT);
+  $('#undoMsg').textContent = msg; $('#undoBar').classList.remove('hidden');
+  undoT = setTimeout(hideUndo, 10000);
+}
+function hideUndo(){ undoSnap = null; clearTimeout(undoT); $('#undoBar').classList.add('hidden'); }
+$('#undoBtn').onclick = () => {
+  if(!undoSnap) return;
+  state = JSON.parse(undoSnap); save(); renderAll(); sfx('add');
+};
 
 /* ---------- janela do hábito ---------- */
 const habitDlg = $('#habitDlg');
@@ -1447,10 +1695,27 @@ function setMode(m){
 }
 $('#fMode').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode); });
 
-function openHabit(id){
-  const h = id ? state.habits.find(x => x.id === id) : null;
-  editingId = h ? h.id : null;
+function drawSeriesNote(){
+  const h = state.habits.find(x => x.id === editingId), n = h && h.skip ? Object.keys(h.skip).length : 0;
+  const show = !!h && recurring(h) && !!(h.end || n);
+  $('#seriesNote').classList.toggle('hidden', !show);
+  if(!show) return;
+  $('#seriesTxt').textContent = [h.end ? `Repete até ${parse(h.end).toLocaleDateString('pt-BR')}.` : '', n ? `${n} ${n === 1 ? 'dia excluído' : 'dias excluídos'}.` : ''].filter(Boolean).join(' ');
+}
+$('#seriesReset').onclick = () => {
+  const h = state.habits.find(x => x.id === editingId); if(!h) return;
+  delete h.end; delete h.skip; save(); drawSeriesNote(); renderView(); sfx('add');
+};
+// ctx diz de que dia veio a edição; sem ctx, a mudança vale para o hábito inteiro
+function openHabit(id, ctx){
+  const raw = id ? state.habits.find(x => x.id === id) : null;
+  editingId = raw ? raw.id : null;
+  editCtx = raw && recurring(raw) && ctx ? ctx : null;
+  const h = !raw || !editCtx ? raw : editCtx.ds ? at(raw, editCtx.ds) : verAt(raw, editCtx.pick);
   $('#habitTitle').textContent = h ? 'Editar hábito' : 'Novo hábito';
+  $('#editDay').classList.toggle('hidden', !(editCtx && editCtx.ds));
+  $('#editDay').textContent = editCtx && editCtx.ds ? `${cap(shortDay(editCtx.ds))}. Ao salvar, você escolhe se a mudança vale só para este dia.` : '';
+  drawSeriesNote();
   $('#fName').value = h ? h.name : '';
   setEmoji(h ? h.emoji : '🌱'); toggleEmojiPanel(false);
   const firstFilter = ui.filter.find(x => tagIndex(x) >= 0);
@@ -1467,35 +1732,54 @@ function openHabit(id){
   $('#fPinned').checked = h ? pinned(h) : true; syncPinHint();
   $('#habitErr').textContent = '';
   $('#delHabit').classList.toggle('hidden', !h);
+  editView = h ? readForm() : null;
   habitDlg.showModal();
   $('#fName').focus();
 }
 $('#cancelHabit').onclick = () => habitDlg.close();
 $('#delHabit').onclick = () => {
   const h = state.habits.find(x => x.id === editingId); if(!h) return;
+  if(editCtx){ askDelete(h.id, editCtx); return; }
   if(!confirm(`Excluir “${h.name}” e todo o histórico dele?`)) return;
   state.habits = state.habits.filter(x => x.id !== h.id);
   Object.keys(state.done).forEach(ds => { delete state.done[ds][h.id]; if(!Object.keys(state.done[ds]).length) delete state.done[ds]; });
   sfx('del'); save(); habitDlg.close(); renderView();
 };
+// campos do formulário no formato salvo; comparar com editView mostra o que mudou
+function readForm(){
+  const free = mode === 'free';
+  return { name: $('#fName').value.trim(), color: formColor, pinned: $('#fPinned').checked, mode: free ? 'free' : 'fixed', emoji: $('#fEmoji').value || '🌱', tagId: $('#fTag').value, days: free ? [] : getDays(), period: $('#fPeriod').value, start: $('#fStart').value || fmt(today()), note: $('#fNote').value.trim() };
+}
 $('#habitForm').addEventListener('submit', e => {
   e.preventDefault();
   const free = mode === 'free';
   const name = $('#fName').value.trim(), days = free ? [] : getDays();
   if(!name){ $('#habitErr').textContent = 'Dê um nome ao hábito.'; sfx('error'); return; }
   if(!free && !days.length){ $('#habitErr').textContent = 'Escolha pelo menos um dia da semana.'; sfx('error'); return; }
-  let tagId = $('#fTag').value;
-  if(tagId === '__new'){
+  const data = readForm();
+  let newTag = null;
+  if(data.tagId === '__new'){
     const tn = $('#fNewTag').value.trim();
     if(!tn){ $('#habitErr').textContent = 'Dê um nome ao novo assunto.'; sfx('error'); return; }
     const exist = state.tags.find(t => t.name.toLowerCase() === tn.toLowerCase());
-    if(exist) tagId = exist.id;
-    else { tagId = uid(); state.tags.push({id:tagId, name:tn, color:formColor}); }
+    if(exist) data.tagId = exist.id;
+    else { newTag = {id: uid(), name: tn, color: formColor}; data.tagId = newTag.id; }
   }
-  const data = { name, color: formColor, pinned: $('#fPinned').checked, mode: free ? 'free' : 'fixed', emoji: $('#fEmoji').value || '🌱', tagId, days, period: $('#fPeriod').value, start: $('#fStart').value || fmt(today()), note: $('#fNote').value.trim() };
-  if(editingId) Object.assign(state.habits.find(x => x.id === editingId), data);
-  else state.habits.push(Object.assign({id: uid()}, data));
-  sfx('save'); save(); habitDlg.close(); renderFilters(); renderView();
+  const finish = () => { sfx('save'); save(); habitDlg.close(); renderFilters(); renderView(); };
+  if(!editingId){ if(newTag) state.tags.push(newTag); state.habits.push(Object.assign({id: uid()}, data)); finish(); return; }
+  const h = state.habits.find(x => x.id === editingId), ch = {};
+  Object.keys(data).forEach(k => { if(JSON.stringify(data[k]) !== JSON.stringify(editView[k])) ch[k] = data[k]; });
+  const keys = Object.keys(ch);
+  if(!keys.length){ finish(); return; }
+  if(!editCtx){ if(newTag) state.tags.push(newTag); patchAll(h, ch); finish(); return; }
+  const allow = keys.every(k => ONE_KEYS.includes(k)) ? ['one','next','all'] : keys.every(k => VER_KEYS.includes(k)) ? ['next','all'] : ['all'];
+  askScope({kind: 'edit', h, ctx: editCtx, allow, run(scope, ds){
+    const snap = JSON.stringify(state);
+    if(newTag) state.tags.push(newTag);
+    if(scope === 'one') patchOne(h, ds, ch); else if(scope === 'next') patchFrom(h, ds, ch); else patchAll(h, ch);
+    finish();
+    showUndo(scope === 'one' ? `Mudança salva só em ${shortDay(ds)}.` : scope === 'next' ? `Mudança salva a partir de ${shortDay(ds)}.` : 'Mudança salva em todos os eventos.', snap);
+  }});
 });
 
 /* ---------- janela de assuntos ---------- */
@@ -1548,7 +1832,6 @@ $('#closeTags').onclick = () => tagsDlg.close();
 
 /* ---------- meus hábitos ---------- */
 const libDlg = $('#libDlg');
-const TRASH = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>';
 let libSel = new Set(), libPop = null, libEmojiPicker = null;
 const libList = () => { const q = nrm($('#libSearch').value.trim()); return state.habits.slice().sort(cmpHabits).filter(h => !q || hay(h).includes(q)); };
 const tagOptions = sel => state.tags.map(t => `<option value="${esc(t.id)}" ${t.id === sel ? 'selected' : ''}>${esc(t.name)}</option>`).join('') + `<option value="" ${tagById(sel) ? '' : 'selected'}>Sem assunto</option>`;
@@ -1563,7 +1846,7 @@ function renderLib(){
       <input type="text" class="lname" data-name="${h.id}" value="${esc(h.name)}" maxlength="60" aria-label="Nome do hábito">
       <button type="button" class="lcol" data-col="${h.id}" aria-label="Trocar a cor de ${esc(h.name)}"><span class="sw"></span></button>
       <select class="ltag" data-tag="${h.id}" aria-label="Assunto de ${esc(h.name)}">${tagOptions(h.tagId)}</select>
-      <label class="tog sm"><input type="checkbox" data-pin="${h.id}" ${on ? 'checked' : ''} aria-label="Fixar ${esc(h.name)} na agenda"><span>Na agenda</span></label>
+      <label class="tog sm"><input type="checkbox" data-pin="${h.id}" ${on ? 'checked' : ''} aria-label="Fixar ${esc(h.name)} na agenda"><span>${h.end && h.end < fmt(today()) ? 'Encerrado' : 'Na agenda'}</span></label>
       <span class="lact"><button class="btn ghost iconbtn" type="button" data-libedit="${h.id}" aria-label="Editar tudo de ${esc(h.name)}" title="Editar tudo (dias, período, anotação)">${PENCIL}</button><button class="btn ghost iconbtn" type="button" data-libdel="${h.id}" aria-label="Excluir ${esc(h.name)}" title="Excluir">${TRASH}</button></span>
     </li>`;
   }).join('') : `<li class="hint">${state.habits.length ? 'Nenhum hábito com esse nome.' : 'Você ainda não criou nenhum hábito.'}</li>`;
@@ -1594,8 +1877,8 @@ function deleteHabits(ids){
   ids.forEach(id => libSel.delete(id));
   libChanged();
 }
-function applyColor(ids, c){ state.habits.forEach(h => { if(ids.includes(h.id)) h.color = c; }); libChanged(); }
-function applyEmoji(ids, em){ sfx('pop'); pushRecent(em); state.habits.forEach(h => { if(ids.includes(h.id)) h.emoji = em; }); libChanged(); }
+function applyColor(ids, c){ state.habits.forEach(h => { if(ids.includes(h.id)) patchAll(h, {color: c}); }); libChanged(); }
+function applyEmoji(ids, em){ sfx('pop'); pushRecent(em); state.habits.forEach(h => { if(ids.includes(h.id)) patchAll(h, {emoji: em}); }); libChanged(); }
 
 /* seletor de emoji reutilizável (com busca e abas) */
 function buildEmojiPicker(root, onPick){
@@ -1663,12 +1946,12 @@ $('#libRows').addEventListener('change', e => {
   const pin = e.target.closest('[data-pin]');
   if(pin){ const h = state.habits.find(x => x.id === pin.dataset.pin); if(h){ h.pinned = pin.checked; libChanged(); } return; }
   const tg = e.target.closest('[data-tag]');
-  if(tg){ const h = state.habits.find(x => x.id === tg.dataset.tag); if(h){ h.tagId = tg.value; libChanged(); } }
+  if(tg){ const h = state.habits.find(x => x.id === tg.dataset.tag); if(h){ patchAll(h, {tagId: tg.value}); libChanged(); } }
 });
 $('#libRows').addEventListener('input', e => {
   const nm = e.target.closest('[data-name]'); if(!nm) return;
   const h = state.habits.find(x => x.id === nm.dataset.name), v = nm.value.trim();
-  if(h && v){ h.name = v; save(); renderView(); }
+  if(h && v){ patchAll(h, {name: v}); save(); renderView(); }
 });
 $('#libRows').addEventListener('scroll', closeLibPops);
 $('#bulkBar').addEventListener('click', e => {
@@ -1683,7 +1966,7 @@ $('#bulkBar').addEventListener('click', e => {
 $('#bulkBar').addEventListener('change', e => {
   if(e.target.id !== 'bulkTag' || e.target.value === '__') return;
   const v = e.target.value;
-  state.habits.forEach(h => { if(libSel.has(h.id)) h.tagId = v; });
+  state.habits.forEach(h => { if(libSel.has(h.id)) patchAll(h, {tagId: v}); });
   libChanged();
 });
 $('#libColor').addEventListener('click', e => {
